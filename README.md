@@ -68,7 +68,7 @@ Si todo está correcto verá en la terminal:
 Base de datos conectada y tablas sincronizadas
 Servidor corriendo en http://localhost:3000
 
-Las tablas se crean automáticamente en la base de datos, no es necesario ejecutar ningún script SQL adicional.
+Para poder probar los endpoints seguir estas instrucciones a continuacion: 
 
 ### Paso 6 — Acceder a la documentación Swagger
 
@@ -78,47 +78,6 @@ http://localhost:3000/api-docs
 Desde ahí puede probar todos los endpoints de la API de forma interactiva.
 
 ---
-
-## Endpoints disponibles
-
-### Proveedores `/api/providers`
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | /api/providers | Obtener todos los proveedores |
-| GET | /api/providers/:id | Obtener proveedor por ID |
-| POST | /api/providers | Crear un proveedor |
-| PUT | /api/providers/:id | Actualizar un proveedor |
-| DELETE | /api/providers/:id | Eliminar un proveedor |
-
-### Productos `/api/products`
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | /api/products | Obtener todos los productos |
-| GET | /api/products/:id | Obtener producto por ID |
-| POST | /api/products | Crear un producto |
-| PUT | /api/products/:id | Actualizar un producto |
-| DELETE | /api/products/:id | Eliminar un producto |
-
-### Usuarios `/api/users`
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | /api/users | Obtener todos los usuarios |
-| GET | /api/users/:id | Obtener usuario por ID |
-| POST | /api/users | Crear un usuario |
-| PUT | /api/users/:id | Actualizar un usuario |
-| DELETE | /api/users/:id | Eliminar un usuario |
-
-### Ventas `/api/sales`
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| GET | /api/sales | Obtener todas las ventas |
-| GET | /api/sales/:id | Obtener venta por ID |
-| POST | /api/sales | Crear una venta |
-| PUT | /api/sales/:id | Actualizar una venta |
-| DELETE | /api/sales/:id | Eliminar una venta |
-
----
-
 ## Ejemplos de endpoints
 
 > ⚠️ **El orden de creación es importante.** Los datos tienen dependencias entre sí.
@@ -143,18 +102,7 @@ Haga esto primero. El `id` que retorna se usará al crear productos.
 }
 ```
 
-Respuesta esperada `201`:
-```json
-{
-  "id": 1,
-  "name": "Distribuidora Central",
-  "phone": "3001234567",
-  "email": "contacto@distribuidora.com",
-  "city": "Manizales"
-}
-```
 
----
 
 ### 2. Crear un producto — `POST /api/products`
 
@@ -162,18 +110,6 @@ Use el `id` del proveedor creado en el paso anterior en el campo `providerId`.
 
 ```json
 {
-  "name": "Arroz Diana 500g",
-  "description": "Arroz blanco de primera calidad",
-  "price": 3500,
-  "stock": 100,
-  "providerId": 1
-}
-```
-
-Respuesta esperada `201`:
-```json
-{
-  "id": 1,
   "name": "Arroz Diana 500g",
   "description": "Arroz blanco de primera calidad",
   "price": 3500,
@@ -196,15 +132,6 @@ Respuesta esperada `201`:
 }
 ```
 
-Respuesta esperada `201`:
-```json
-{
-  "id": 1,
-  "name": "Carlos Pérez",
-  "email": "carlos@marketsoft.com",
-  "role": "admin"
-}
-```
 
 > ⚠️ El email debe ser único. Si ya existe retornará error 400.
 
@@ -234,12 +161,6 @@ Respuesta esperada `201`:
 }
 ```
 
-> El total se calcula automáticamente: 3500 (precio) x 3 (cantidad) = 10500. No es necesario enviarlo en el body.
 
----
 
-## Validaciones implementadas
 
-- **Productos:** precio debe ser mayor a 0 y stock no puede ser negativo
-- **Usuarios:** el email debe ser único en el sistema
-- **Ventas:** el total se calcula automáticamente, no se ingresa manualmente
